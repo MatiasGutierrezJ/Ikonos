@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ikonos</title>
+
+<link rel="icon" href="style/images/ikonoslog.png">
+<link rel="stylesheet" href="style/css/box.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="nav-left">
+    <img src="style/images/ikonoslog.png" class="nav-logo">
+    </div>
+
+    <ul class="nav-links">
+
+        <li><a class="btn-2000" href="#">Inicio</a></li>
+        <li><a class="btn-2000" href="#">Galeria</a></li>
+        <li><a class="btn-2000" href="#">Servicios</a></li>
+        <li><a class="btn-2000" href="#">Contacto</a></li>
+
+    </ul>
+
+</header>
+
+<section class="editor-caja">
+
+    <!-- LADO IZQUIERDO -->
+<div class="editor-texto">
+
+    <h2>Personaliza tu caja</h2>
+
+    <textarea id="inputTexto" placeholder="Escribe tu mensaje..."></textarea>
+
+<div class="controles-texto">
+
+    <!-- COLOR TEXTO -->
+    <label>Color texto:</label>
+    <input type="color" id="colorTexto">
+
+    <!-- BOTÓN CONTORNO -->
+    <button class="btn-2000" id="btnSombra">
+        Contorno
+    </button>
+
+    <!-- COLOR CONTORNO (oculto al inicio) -->
+    <div id="opcionesSombra" style="display:none;">
+        <label>Color contorno:</label>
+        <input type="color" id="colorSombra">
+    </div>
+
+</div>
+
+
+
+    <div class="opciones-caja">
+        <button class="btn-2000" onclick="cambiarCaja('blanca')">Caja blanca</button>
+        <button class="btn-2000" onclick="cambiarCaja('marron')">Caja marrón</button>
+    </div>
+
+</div>
+
+
+
+
+
+    <!-- LADO DERECHO -->
+    <div class="editor-preview">
+
+        <img src="style/images/cajablanca.png" alt="Caja">
+
+        <!-- TEXTO ENCIMA -->
+        <div class="texto-preview" id="previewTexto">
+            Tu mensaje aquí
+        </div>
+
+    </div>
+
+</section>
+
+<!-- JS AQUÍ MISMO -->
+<script>
+const input = document.getElementById("inputTexto");
+const preview = document.getElementById("previewTexto");
+
+const colorTexto = document.getElementById("colorTexto");
+const colorSombra = document.getElementById("colorSombra");
+
+const btnSombra = document.getElementById("btnSombra");
+const opcionesSombra = document.getElementById("opcionesSombra");
+
+let sombraActiva = false;
+
+/* TEXTO DINÁMICO */
+input.addEventListener("input", () => {
+
+    let texto = input.value;
+    let palabras = texto.split(" ");
+    let linea = "";
+    let resultado = "";
+    let max = 20;
+
+    palabras.forEach(palabra => {
+        if ((linea + palabra).length > max) {
+            resultado += linea.trim() + "\n";
+            linea = palabra + " ";
+        } else {
+            linea += palabra + " ";
+        }
+    });
+
+    resultado += linea.trim();
+
+    preview.textContent = resultado || "Tu mensaje aqui";
+});
+
+/* CAMBIAR CAJA */
+function cambiarCaja(tipo){
+    const imagen = document.querySelector(".editor-preview img");
+
+    if(tipo === "blanca"){
+        imagen.src = "style/images/cajablanca.png";
+    }
+
+    if(tipo === "marron"){
+        imagen.src = "style/images/cajamarron.png";
+    }
+}
+
+/* COLOR TEXTO */
+colorTexto.addEventListener("input", () => {
+    preview.style.color = colorTexto.value;
+});
+
+/* TOGGLE SOMBRA (LA BUENA) */
+btnSombra.addEventListener("click", () => {
+
+    sombraActiva = !sombraActiva;
+
+    if (sombraActiva) {
+        opcionesSombra.style.display = "block";
+
+        const c = colorSombra.value || "black";
+        preview.style.textShadow = `3px 3px 0 ${c}`;
+    } else {
+        opcionesSombra.style.display = "none";
+        preview.style.textShadow = "none";
+    }
+});
+
+/* CAMBIAR COLOR DE LA SOMBRA */
+colorSombra.addEventListener("input", () => {
+
+    if (sombraActiva) {
+        const c = colorSombra.value;
+        preview.style.textShadow = `1px 1px 0 ${c}`;
+        preview.style.textShadow = `
+        1px 1px 0 ${c},
+        2px 2px 0 ${c}
+        `;
+    }
+
+});
+
+
+
+
+</script>
